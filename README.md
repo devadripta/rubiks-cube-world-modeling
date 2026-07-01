@@ -19,6 +19,10 @@ fold angle. Models must generalize to **unseen fold angles** not seen during tra
 | Val    | 1,200   | {10, 30, 50, 70, 90} | Unseen interpolated angles |
 | Test   | 1,200   | {10, 30, 50, 70, 90} | Same unseen angles as val |
 
+> [!NOTE]
+> **Why do the validation and test splits share the same angles?**
+> While the validation and test splits evaluate on the same unseen fold-angle distribution, they consist of completely disjoint samples. They are generated using different random seeds and scrambles, resulting in different sticker color patterns, coordinate layouts, and transition states. This ensures the test split is a clean, held-out set to verify generalization and prevent validation overfitting.
+
 Angles are stored in **radians** in the dataset files.
 
 ### Scramble Protocol
